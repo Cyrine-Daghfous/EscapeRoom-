@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.escaperoom.ui.LoseController"
+           stylesheets="@styles.css"
+           styleClass="end-root">
+
+    <!-- ✅ Background -->
+    <ImageView fitWidth="1000" fitHeight="650" preserveRatio="false">
+        <image>
+            <Image url="@images/lose_bg.png"/>
+        </image>
+    </ImageView>
+
+    <!-- ✅ Overlay fort -->
+    <Pane styleClass="screen-overlay-lose"/>
+
+    <!-- ✅ Card WAW -->
+    <VBox alignment="CENTER" spacing="18" styleClass="end-card">
+
+        <Label text="TIME IS OVER" styleClass="lose-title"/>
+        <Label fx:id="statsLabel" text="" styleClass="end-stats"/>
+
+        <Button fx:id="restartBtn" text="RETRY" styleClass="menu-btn" prefWidth="260"/>
+        <Button fx:id="quitBtn" text="QUIT" styleClass="menu-btn" prefWidth="260"/>
+
+    </VBox>
+
+</StackPane>

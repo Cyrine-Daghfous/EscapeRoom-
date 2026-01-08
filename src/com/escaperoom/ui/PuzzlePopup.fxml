@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.escaperoom.ui.PuzzlePopupController"
+           stylesheets="@styles.css"
+           styleClass="puzzle-root">
+
+    <VBox spacing="15" alignment="CENTER"
+          styleClass="puzzle-panel">
+
+        <Label fx:id="titleLabel" text="Puzzle" styleClass="puzzle-title" />
+
+        <Label fx:id="descLabel" text="..." styleClass="puzzle-desc"
+               wrapText="true" maxWidth="420"/>
+
+        <Label fx:id="infoLabel" text="Required: - | Reward: -" styleClass="puzzle-info"
+               wrapText="true" maxWidth="420"/>
+
+        <TextField fx:id="answerField" promptText="Your answer..."
+                   styleClass="puzzle-input" maxWidth="320"/>
+
+        <HBox spacing="18" alignment="CENTER">
+            <Button fx:id="submitBtn" text="SUBMIT" styleClass="puzzle-btn" prefWidth="150"/>
+            <Button fx:id="closeBtn" text="CLOSE" styleClass="puzzle-btn" prefWidth="150"/>
+        </HBox>
+
+    </VBox>
+
+</StackPane>

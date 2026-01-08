@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.escaperoom.ui.WinController"
+           stylesheets="@styles.css"
+           styleClass="end-root">
+
+    <!-- ✅ Background responsive -->
+    <ImageView fx:id="bgImage"
+               preserveRatio="false"
+               smooth="true"
+               cache="true">
+        <image>
+            <Image url="@images/win_bg.png"/>
+        </image>
+    </ImageView>
+
+    <!-- ✅ Overlay sombre -->
+    <Pane styleClass="screen-overlay"/>
+
+    <!-- ✅ Card -->
+    <VBox alignment="CENTER" spacing="18"
+          styleClass="end-card"
+          prefWidth="650">
+
+        <Label text="YOU ESCAPED!"
+               styleClass="end-title"
+               maxWidth="640"
+               alignment="CENTER"/>
+
+        <Label fx:id="statsLabel" text="" styleClass="end-stats"/>
+
+        <Button fx:id="restartBtn" text="RESTART" styleClass="menu-btn" prefWidth="260"/>
+        <Button fx:id="quitBtn" text="QUIT" styleClass="menu-btn" prefWidth="260"/>
+
+    </VBox>
+
+</StackPane>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.escaperoom.ui.PauseController"
+           stylesheets="@styles.css"
+           styleClass="pause-root">
+
+    <!-- ✅ Background -->
+    <ImageView fitWidth="1000" fitHeight="650" preserveRatio="false">
+        <image>
+            <Image url="@images/room_bg.png"/>
+        </image>
+    </ImageView>
+
+    <!-- ✅ overlay sombre -->
+    <Pane styleClass="pause-overlay"/>
+
+    <!-- ✅ panneau pause -->
+    <VBox alignment="CENTER" spacing="20" styleClass="pause-panel">
+
+        <Label text="PAUSED" styleClass="pause-title"/>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="resumeBtn" text="RESUME" styleClass="menu-btn"/>
+            <Button fx:id="restartBtn" text="RESTART" styleClass="menu-btn"/>
+            <Button fx:id="quitBtn" text="QUIT" styleClass="menu-btn"/>
+        </HBox>
+
+        <Label fx:id="tipLabel"
+               text="Tip: Click UV Light in inventory to activate it!"
+               styleClass="pause-tip"/>
+    </VBox>
+
+</StackPane>

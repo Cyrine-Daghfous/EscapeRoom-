@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.Group?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.escaperoom.ui.GameWindowController"
+            stylesheets="@styles.css"
+            styleClass="dark-root">
+
+    <!-- =============================
+         TOP HUD
+    ============================== -->
+    <top>
+        <VBox spacing="6">
+
+            <HBox spacing="18" alignment="CENTER_LEFT" styleClass="top-bar">
+                <Label fx:id="playerLabel" text="Player: -" styleClass="top-label"/>
+                <Label fx:id="timerLabel" text="Time: 15:00" styleClass="top-label"/>
+                <Label fx:id="hintsLabel" text="Hints: 3" styleClass="top-label"/>
+                <Label fx:id="uvLabel" text="UV: OFF" styleClass="top-label"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="hintBtn" text="USE HINT" styleClass="hud-btn"/>
+                <Button fx:id="pauseBtn" text="PAUSE" styleClass="hud-btn"/>
+            </HBox>
+
+            <Label fx:id="objectiveLabel"
+                   text="Objective: Solve puzzles, open the chest, and find the DOOR KEY!"
+                   styleClass="objective-bar"/>
+
+            <Label fx:id="logLabel" text="Explore the room..." styleClass="log-bar"/>
+
+        </VBox>
+    </top>
+
+    <!-- =============================
+         ROOM
+    ============================== -->
+  <center>
+    <StackPane fx:id="viewport" styleClass="room-container" alignment="CENTER">
+
+        <!-- ✅ Group that will be scaled -->
+        <Group fx:id="roomGroup">
+
+            <!-- ✅ Fixed base canvas (900x520) -->
+            <AnchorPane fx:id="roomRoot" prefWidth="900" prefHeight="520">
+
+                <!-- Background -->
+                <ImageView fx:id="roomImage"
+                           fitWidth="900"
+                           fitHeight="520"
+                           preserveRatio="false">
+                    <image>
+                        <Image url="@images/room_bg.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- UV Overlay -->
+                <Pane fx:id="uvOverlay"
+                      visible="false"
+                      mouseTransparent="true"
+                      prefWidth="900"
+                      prefHeight="520"
+                      styleClass="uv-overlay"/>
+
+                <!-- ✅ Small UV clue image -->
+                <ImageView fx:id="uvClueImage"
+                           visible="false"
+                           mouseTransparent="true"
+                           fitWidth="110"
+                           preserveRatio="true"
+                           layoutX="510"
+                           layoutY="210">
+                    <image>
+                        <Image url="@images/help_uv.png"/>
+                    </image>
+                </ImageView>
+
+                <!-- Click layer -->
+                <Pane fx:id="clickLayer"
+                      prefWidth="900"
+                      prefHeight="520"
+                      styleClass="click-layer">
+
+                    <!-- CODE -->
+                    <Button fx:id="puzzleCodeBtn" layoutX="120" layoutY="210"
+                            prefWidth="140" prefHeight="100" styleClass="room-hitbox"/>
+                    <Label fx:id="codeSolvedLabel" layoutX="125" layoutY="285"
+                           text="✅ SOLVED" visible="false"
+                           styleClass="solved-tag"/>
+
+                    <!-- UV -->
+                    <Button fx:id="puzzleUvBtn" layoutX="420" layoutY="170"
+                            prefWidth="160" prefHeight="120" styleClass="room-hitbox"/>
+                    <Label fx:id="uvSolvedLabel" layoutX="435" layoutY="260"
+                           text="✅ SOLVED" visible="false"
+                           styleClass="solved-tag"/>
+
+                    <!-- DRAWER -->
+                    <Button fx:id="puzzleDrawerBtn" layoutX="650" layoutY="260"
+                            prefWidth="160" prefHeight="110" styleClass="room-hitbox"/>
+                    <Label fx:id="drawerSolvedLabel" layoutX="670" layoutY="345"
+                           text="✅ SOLVED" visible="false"
+                           styleClass="solved-tag"/>
+
+                    <!-- CHEST -->
+                    <Button fx:id="chestBtn" layoutX="720" layoutY="360"
+                            prefWidth="140" prefHeight="110" styleClass="room-hitbox"/>
+                    <Label fx:id="chestSolvedLabel" layoutX="740" layoutY="440"
+                           text="🔓 OPENED" visible="false"
+                           styleClass="solved-tag"/>
+
+                </Pane>
+            </AnchorPane>
+        </Group>
+    </StackPane>
+</center>
+
+
+    <!-- =============================
+         INVENTORY
+    ============================== -->
+    <bottom>
+        <HBox fx:id="inventoryBox" alignment="CENTER_LEFT" styleClass="inventory-bar"/>
+    </bottom>
+
+</BorderPane>
